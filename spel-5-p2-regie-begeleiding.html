@@ -1143,8 +1143,9 @@ body.is-embed .college-logo {
   window.FT = FT;
 })();
 
-/* Oefening 5 (v3): ALLEEN P2 (25345) — Regie, Instructie & Begeleiding Teamleden (P2-K1-W1 p. 17–18, W2 p. 18, B1-K2-W2 p. 12–13)
- * Verbetering R2: Echte open vs. gesloten begripcheck (schijncheck wordt afgevangen) + zakelijke, lengte-gebalanceerde begeleidingskeuzes.
+/* Oefening 5 (H87 R3): ALLEEN P2 (25345) — Regie, Instructie & Begeleiding Teamleden (P2-K1-W1 p. 17–18, W2 p. 18, B1-K2-W2 p. 12–13)
+ * Ronde 3 (gewogen, graphics): Interactief installatieoverzicht FT-100 (Aart Jan oefenwerkplaats) waarop taakverdeling én P2-begeleidingsdekking
+ * letterlijk zichtbaar en direct herverdeelbaar zijn. Toont expliciet welke taak zonder beschikbare begeleiding of bevoegdheid blijft bij foutieve inzet.
  */
 (function () {
   window.FT_GAMES = window.FT_GAMES || {};
@@ -1165,9 +1166,13 @@ body.is-embed .college-logo {
   const VARIANTS = [
     {
       id: 'V5-A', workcard: 'WK-FT100-05A',
-      scenarioTitle: 'Spoedorder + externe flensinspectie op FT-100',
-      task1: { id: 'T-RONDE', short: 'Controleronde & logboek', label: 'Controleronde FT-100 & trendlogboek bijwerken', bestPerson: 'Sam' },
-      task2: { id: 'T-FLENS', short: 'Flensinspectie sectie F-102', label: 'Geïsoleerde flensinspectie in afgezette sectie F-102', bestPerson: 'Daan' },
+      scenarioTitle: 'Spoedorder + externe flensinspectie F-102 op FT-100',
+      unitB: 'Filter F-102', unitCodeB: 'F-102',
+      taskA: { id: 'T-RONDE', zone: 'A', short: 'Controleronde & logboek', label: 'Zone A · Controleronde FT-100 & trendlogboek bijwerken (reguliere ronde)', bestPerson: 'Sam', needsP2: false },
+      taskB: { id: 'T-FLENS', zone: 'B', short: 'Flensinspectie F-102', label: 'Zone B · Externe flensopening F-102 met vrijgavecheck (eerste openstelling)', bestPerson: 'Daan', needsP2: true },
+      bestP2Zone: 'B',
+      p2NeedHint: 'Zone B heeft een risicovolle externe flensopening met vrijgavecheck; Zone A is routinebewaking.',
+      uncoveredMsg: 'Zone B (flensinspectie F-102) blijft zonder beschikbare P2-begeleiding bij vrijgave!',
       hazardPerson: 'Daan', hazardVisual: 'permit',
       hazardTitle: 'Externe monteur Daan start in sectie F-102 zonder getekende virtuele vrijgavecheck.',
       resolvedSpeech: '"Helder, eerst samen de vrijgavecheck tekenen!"',
@@ -1180,9 +1185,13 @@ body.is-embed .college-logo {
     },
     {
       id: 'V5-B', workcard: 'WK-FT100-05B',
-      scenarioTitle: 'Batchwissel + kritische externe monteur op FT-100',
-      task1: { id: 'T-CAPTURE', short: 'Virtuele capture SP-101', label: 'Virtuele controle-capture & labelen op punt SP-101', bestPerson: 'Sam' },
-      task2: { id: 'T-SEAL', short: 'Specialistcheck sectie P-101', label: 'Specialist-controle op vrijgegeven pompsectie P-101', bestPerson: 'Daan' },
+      scenarioTitle: 'Batchwissel + eerste SP-101 capture voor junior Sam',
+      unitB: 'Pomp P-101', unitCodeB: 'P-101',
+      taskA: { id: 'T-CAPTURE', zone: 'A', short: '1e capture SP-101', label: 'Zone A · Virtuele capture SP-101 nieuwe batch (eerste keer door junior Sam)', bestPerson: 'Sam', needsP2: true },
+      taskB: { id: 'T-SEAL', zone: 'B', short: 'Specialistcheck P-101', label: 'Zone B · Routinematige specialistcheck op reeds vrijgegeven pomp P-101', bestPerson: 'Daan', needsP2: false },
+      bestP2Zone: 'A',
+      p2NeedHint: 'Junior Sam doet voor het eerst een batchwissel-capture op SP-101 (Zone A); Daan werkt zelfstandig op reeds vrijgegeven P-101.',
+      uncoveredMsg: 'Zone A (eerste capture junior Sam) blijft zonder beschikbare P2-begeleiding!',
       hazardPerson: 'Sam', hazardVisual: 'pbm',
       hazardTitle: 'Interne junior Sam wil op SP-101 een capture starten zonder actieve virtuele PBM-status.',
       resolvedSpeech: '"Goed gezien! Ik zet mijn veiligheidsbril & PBM direct aan."',
@@ -1195,9 +1204,13 @@ body.is-embed .college-logo {
     },
     {
       id: 'V5-C', workcard: 'WK-FT100-05C',
-      scenarioTitle: 'Inspectieronde + kritiek op planning op FT-100',
-      task1: { id: 'T-LOG', short: 'Trendcheck & overdracht', label: 'Trendcontrole HX-101 en overdrachtslogboek voorbereiden', bestPerson: 'Sam' },
-      task2: { id: 'T-TEST', short: 'Functietest unit HX-101', label: 'Externe functietest uitvoeren op afgezette unit HX-101', bestPerson: 'Daan' },
+      scenarioTitle: 'Externe functietest HX-101 onder tijdsdruk op FT-100',
+      unitB: 'Wisselaar HX-101', unitCodeB: 'HX-101',
+      taskA: { id: 'T-LOG', zone: 'A', short: 'Trendcheck & logboek', label: 'Zone A · Trendcontrole en overdrachtslogboek voorbereiden (reguliere ronde)', bestPerson: 'Sam', needsP2: false },
+      taskB: { id: 'T-TEST', zone: 'B', short: 'Functietest HX-101', label: 'Zone B · Externe druk-/functietest HX-101 onder krap tijdslot', bestPerson: 'Daan', needsP2: true },
+      bestP2Zone: 'B',
+      p2NeedHint: 'De externe druk-/functietest onder tijdsdruk in Zone B vraagt directe P2-regie op afzetzone en planning.',
+      uncoveredMsg: 'Zone B (druk-/functietest onder tijdsdruk) blijft zonder beschikbare P2-begeleiding!',
       hazardPerson: 'Daan', hazardVisual: 'zone',
       hazardTitle: 'Externe monteur Daan werkt buiten het afzetlint van Zone B en uit kritiek op de planning.',
       resolvedSpeech: '"Akkoord, ik blijf binnen het lint en we stemmen de tijd af."',
@@ -1210,19 +1223,20 @@ body.is-embed .college-logo {
     }
   ];
 
-  function drawPerson(cx, cy, vestColor, hatColor, hasGlasses, isHazard) {
+  function drawPerson(cx, cy, vestColor, hatColor, hasGlasses, isHazard, tagText) {
     return `
       <g>
-        <rect x="${cx - 18}" y="${cy + 14}" width="36" height="30" rx="9" fill="${vestColor}" stroke="#36404D" stroke-width="1.6"/>
-        <line x1="${cx - 14}" y1="${cy + 26}" x2="${cx + 14}" y2="${cy + 26}" stroke="#FFFFFF" stroke-width="2.4" opacity="0.85"/>
-        <line x1="${cx - 14}" y1="${cy + 34}" x2="${cx + 14}" y2="${cy + 34}" stroke="#FFFFFF" stroke-width="2.4" opacity="0.85"/>
-        <circle cx="${cx}" cy="${cy}" r="13" fill="#F6D0B1" stroke="#36404D" stroke-width="1.5"/>
-        <path d="M${cx - 15} ${cy - 3} A15 14 0 0 1 ${cx + 15} ${cy - 3} Z" fill="${hatColor}" stroke="#36404D" stroke-width="1.4"/>
-        <line x1="${cx - 17}" y1="${cy - 3}" x2="${cx + 17}" y2="${cy - 3}" stroke="#36404D" stroke-width="2"/>
+        <rect x="${cx - 16}" y="${cy + 13}" width="32" height="27" rx="8" fill="${vestColor}" stroke="#36404D" stroke-width="1.5"/>
+        <line x1="${cx - 12}" y1="${cy + 23}" x2="${cx + 12}" y2="${cy + 23}" stroke="#FFFFFF" stroke-width="2.2" opacity="0.88"/>
+        <line x1="${cx - 12}" y1="${cy + 30}" x2="${cx + 12}" y2="${cy + 30}" stroke="#FFFFFF" stroke-width="2.2" opacity="0.88"/>
+        <circle cx="${cx}" cy="${cy}" r="12" fill="#F6D0B1" stroke="#36404D" stroke-width="1.4"/>
+        <path d="M${cx - 14} ${cy - 3} A14 13 0 0 1 ${cx + 14} ${cy - 3} Z" fill="${hatColor}" stroke="#36404D" stroke-width="1.3"/>
+        <line x1="${cx - 16}" y1="${cy - 3}" x2="${cx + 16}" y2="${cy - 3}" stroke="#36404D" stroke-width="1.9"/>
         ${hasGlasses
-          ? `<rect x="${cx - 9}" y="${cy - 1}" width="8" height="5" rx="1.5" fill="#E0F2FE" stroke="#0B5D8F" stroke-width="1.3"/><rect x="${cx + 1}" y="${cy - 1}" width="8" height="5" rx="1.5" fill="#E0F2FE" stroke="#0B5D8F" stroke-width="1.3"/>`
-          : `<circle cx="${cx - 4}" cy="${cy + 1}" r="1.5" fill="#36404D"/><circle cx="${cx + 4}" cy="${cy + 1}" r="1.5" fill="#36404D"/>`}
-        ${isHazard ? `<circle cx="${cx + 18}" cy="${cy - 12}" r="10" fill="#B42318" class="hazard-pulse"/><text x="${cx + 18}" y="${cy - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">!</text>` : ''}
+          ? `<rect x="${cx - 8}" y="${cy - 1}" width="7" height="4.5" rx="1.4" fill="#E0F2FE" stroke="#0B5D8F" stroke-width="1.2"/><rect x="${cx + 1}" y="${cy - 1}" width="7" height="4.5" rx="1.4" fill="#E0F2FE" stroke="#0B5D8F" stroke-width="1.2"/>`
+          : `<circle cx="${cx - 3.5}" cy="${cy + 1}" r="1.4" fill="#36404D"/><circle cx="${cx + 3.5}" cy="${cy + 1}" r="1.4" fill="#36404D"/>`}
+        ${tagText ? `<rect x="${cx - 18}" y="${cy + 42}" width="36" height="14" rx="3" fill="#36404D"/><text x="${cx}" y="${cy + 52}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">${FT.esc(tagText)}</text>` : ''}
+        ${isHazard ? `<circle cx="${cx + 16}" cy="${cy - 11}" r="9.5" fill="#B42318" class="hazard-pulse"/><text x="${cx + 16}" y="${cy - 7}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">!</text>` : ''}
       </g>`;
   }
 
@@ -1233,7 +1247,7 @@ body.is-embed .college-logo {
     profileBadge: 'Alleen P2 · Allround operationeel technicus (25345, niv. 4)',
     isP2Only: true,
     duration: '6–9 min',
-    helpText: 'Specifiek voor profiel P2 (25345). Verdeel de taken op basis van rol en bevoegdheid, geef doel en veiligheidsregel én toets het begrip met een open controlevraag vóór vrijgave. Grijp daarna op de vloer-SVG standvastig en constructief in.',
+    helpText: 'Specifiek voor profiel P2 (25345). Verdeel Sam (intern) en Daan (extern) op het installatieoverzicht én zet jouw eigen P2-begeleiding in bij de zone die toezicht vraagt. Laat een foutieve inzet een taak zonder begeleiding of bevoegdheid? Herverdeel direct op het overzicht. Geef daarna volledige instructie met open begripcheck en begeleid veilig op de vloer.',
     mount: function (root, opts) {
       let prevIdx = -1;
       let state = null;
@@ -1242,13 +1256,15 @@ body.is-embed .college-logo {
         const idx = FT.pickNextVariant(VARIANTS.length, prevIdx);
         prevIdx = idx;
         const v = VARIANTS[idx];
-        const taskOrder = idx % 2 === 1 ? [v.task2, v.task1] : [v.task1, v.task2];
+        const taskOrder = idx % 2 === 1 ? [v.taskB, v.taskA] : [v.taskA, v.taskB];
         state = {
           variant: v,
           tasks: taskOrder,
           step: 1,
           assign1: '',
           assign2: '',
+          p2Zone: '',
+          assignEvaluated: false,
           instrSam: { goal: false, safety: false, checkType: '' },
           instrDaan: { goal: false, safety: false, checkType: '' },
           instrEvaluated: false,
@@ -1264,84 +1280,207 @@ body.is-embed .college-logo {
           criticalRecovered: 0,
           feedback: {
             type: 'info',
-            title: 'P2-Regieopdracht op FT-100',
-            text: `${v.scenarioTitle}. Verdeel eerst de twee taken passend over Sam (intern junior) en Daan (extern specialist).`
+            title: 'P2-Regieopdracht op installatieoverzicht FT-100',
+            text: `${v.scenarioTitle}. Wijs de taken toe aan Sam en Daan én bepaal in welke zone jouw P2-begeleiding nodig is.`
           }
         };
         render();
       }
 
+      /* Leest wie aan Zone A en wie aan Zone B is toegewezen, ongeacht de geschudde volgorde van tasks[0]/tasks[1] */
+      function getZoneAssignment() {
+        const t0 = state.tasks[0];
+        const t1 = state.tasks[1];
+        const personA = t0.zone === 'A' ? state.assign1 : state.assign2;
+        const personB = t0.zone === 'B' ? state.assign1 : state.assign2;
+        return { personA, personB };
+      }
+
+      /* Evalueert live waar een taak zonder beschikbare begeleiding of bevoegdheid blijft */
+      function evaluateAllocation() {
+        const v = state.variant;
+        const { personA, personB } = getZoneAssignment();
+        const issues = [];
+        let zoneAIssue = '';
+        let zoneBIssue = '';
+
+        if (personA && personB && personA === personB) {
+          issues.push({
+            kind: 'double',
+            text: `${personA} is dubbel ingezet op Zone A én Zone B — één taak blijft feitelijk onbemand!`
+          });
+          zoneAIssue = 'DUBBEL INGEZET ⛔';
+          zoneBIssue = 'DUBBEL INGEZET ⛔';
+        } else {
+          if (personA === 'Daan') {
+            issues.push({ kind: 'auth', text: 'Extern monteur Daan is niet bevoegd voor het interne procespaneel en logboek in Zone A.' });
+            zoneAIssue = 'ONBEVOEGD (EXTERN) ⛔';
+          }
+          if (personB === 'Sam') {
+            issues.push({ kind: 'auth', text: 'Junior Sam mist specialistbevoegdheid voor de afgezette onderhoudssectie in Zone B.' });
+            zoneBIssue = 'ZONDER BEVOEGDHEID ⛔';
+          }
+        }
+
+        const needZone = v.bestP2Zone;
+        if (state.p2Zone && state.p2Zone !== needZone) {
+          issues.push({ kind: 'supervision', text: v.uncoveredMsg });
+          if (needZone === 'A') zoneAIssue = zoneAIssue || 'ZONDER BEGELEIDING ⛔';
+          if (needZone === 'B') zoneBIssue = zoneBIssue || 'ZONDER BEGELEIDING ⛔';
+        } else if (!state.p2Zone && state.assignEvaluated) {
+          issues.push({ kind: 'supervision', text: `Kies nog waar jouw P2-begeleiding staat: ${v.uncoveredMsg}` });
+          if (needZone === 'A') zoneAIssue = zoneAIssue || 'GEEN P2-DEKKING ⛔';
+          if (needZone === 'B') zoneBIssue = zoneBIssue || 'GEEN P2-DEKKING ⛔';
+        }
+
+        const complete = !!personA && !!personB && !!state.p2Zone;
+        const ok = personA === 'Sam' && personB === 'Daan' && state.p2Zone === needZone;
+        return { personA, personB, zoneAIssue, zoneBIssue, issues, complete, ok };
+      }
+
       function renderFloorSvg() {
         const v = state.variant;
+        const alloc = evaluateAllocation();
+        const isStep1 = state.step === 1;
         const samOk = state.step >= 3 && (v.hazardPerson !== 'Sam' || state.hazardFixed);
         const daanOk = state.step >= 3 && (v.hazardPerson !== 'Daan' || state.hazardFixed);
         const samHazard = state.step === 3 && v.hazardPerson === 'Sam' && !state.hazardFixed;
         const daanHazard = state.step === 3 && v.hazardPerson === 'Daan' && !state.hazardFixed;
 
-        const t0 = state.tasks[0];
-        const t1 = state.tasks[1];
-        const samTask = state.assign1 === 'Sam' ? t0.short : (state.assign2 === 'Sam' ? t1.short : 'Nog toe te wijzen');
-        const daanTask = state.assign1 === 'Daan' ? t0.short : (state.assign2 === 'Daan' ? t1.short : 'Nog toe te wijzen');
-        const daanX = (daanHazard && v.hazardVisual === 'zone') ? 344 : 434;
+        const zoneAAlarm = samHazard || !!alloc.zoneAIssue;
+        const zoneBAlarm = daanHazard || !!alloc.zoneBIssue;
+        const p2OnA = state.p2Zone === 'A';
+        const p2OnB = state.p2Zone === 'B';
+        const p2Bad = !!state.p2Zone && state.p2Zone !== v.bestP2Zone;
         const samHasGlasses = !(samHazard && v.hazardVisual === 'pbm');
         const permitOk = !(daanHazard && v.hazardVisual === 'permit');
-        const samInstrOk = state.step >= 3;
-        const daanInstrOk = state.step >= 3;
+        const daanInZoneX = (daanHazard && v.hazardVisual === 'zone') ? 394 : 464;
+
+        /* Waar staan Sam en Daan fysiek op het installatieoverzicht? */
+        const samInA = alloc.personA === 'Sam';
+        const samInB = alloc.personB === 'Sam';
+        const daanInA = alloc.personA === 'Daan';
+        const daanInB = alloc.personB === 'Daan';
+        const samWaiting = !samInA && !samInB;
+        const daanWaiting = !daanInA && !daanInB;
 
         return `
-        <svg viewBox="0 0 680 322" role="img" aria-label="Geïllustreerde werkvloer FT-100 met teamleden Sam en Daan">
+        <svg viewBox="0 0 680 338" role="img" aria-label="Interactief installatieoverzicht oefenwerkplaats FT-100 met taakverdeling en P2-begeleiding">
           <defs>
             <pattern id="floorGrid5" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="#E5ECF3" stroke-width="0.8"/></pattern>
             <pattern id="tape5" width="16" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#B42318"/><rect x="8" width="8" height="8" fill="#FFFFFF"/></pattern>
           </defs>
-          <rect x="0" y="0" width="680" height="322" fill="url(#floorGrid5)" rx="8"/>
+          <rect x="0" y="0" width="680" height="338" fill="url(#floorGrid5)" rx="8"/>
           <rect x="0" y="0" width="680" height="26" fill="#EEF3F8" rx="6"/>
-          <text x="14" y="17" font-size="11.5" font-weight="700" fill="#36404D">WERKVLOER FT-100 · P2-REGIE &amp; TOEZICHT (${FT.esc(v.workcard)})</text>
+          <text x="14" y="17" font-size="11.2" font-weight="700" fill="#36404D">INSTALLATIEOVERZICHT FT-100 · P2-REGIE &amp; BEGELEIDINGSDEKKING (${FT.esc(v.workcard)})</text>
 
-          <rect x="18" y="38" width="292" height="266" rx="10" fill="#FFFFFF" stroke="${samHazard ? '#B42318' : '#7BBCE0'}" stroke-width="2.2"/>
-          <rect x="18" y="38" width="292" height="30" rx="9" fill="#E6F3FA"/>
-          <text x="32" y="57" font-size="11.5" font-weight="700" fill="#0B5D8F">ZONE A · Procesbewaking &amp; SP-101</text>
-          <rect x="32" y="76" width="264" height="30" rx="6" fill="#F8FAFC" stroke="#DCE2E9"/>
-          <text x="42" y="95" font-size="10.5" fill="#36404D">Taak: <tspan font-weight="700">${FT.esc(samTask)}</tspan></text>
-          <rect x="34" y="124" width="48" height="62" rx="6" fill="#334155" stroke="#1E293B"/>
-          <rect x="40" y="132" width="36" height="22" rx="3" fill="#0EA5E9" opacity="0.85"/>
-          <circle cx="48" cy="168" r="4" fill="#22C55E"/><circle cx="64" cy="168" r="4" fill="${samHazard ? '#EF4444' : '#22C55E'}"/>
+          <!-- Doorlopende procesleiding FT-100 tussen Zone A en Zone B -->
+          <path d="M 294 116 L 386 116" stroke="#CBD5E1" stroke-width="10" fill="none"/>
+          <path d="M 294 116 L 386 116" stroke="#0B5D8F" stroke-width="5" fill="none" class="${state.step >= 3 ? 'pipe-flowing' : ''}"/>
+          <polygon points="344,110 356,116 344,122" fill="#0B5D8F"/>
 
+          <!-- ==================== ZONE A (links) ==================== -->
+          <rect x="14" y="34" width="282" height="206" rx="10" fill="#FFFFFF" stroke="${zoneAAlarm ? '#B42318' : (p2OnA && !p2Bad ? '#157347' : '#7BBCE0')}" stroke-width="${zoneAAlarm || p2OnA ? 2.6 : 2}"/>
+          <rect x="14" y="34" width="282" height="28" rx="9" fill="${zoneAAlarm ? '#FDECEB' : '#E6F3FA'}"/>
+          <text x="26" y="52" font-size="10.8" font-weight="700" fill="${zoneAAlarm ? '#B42318' : '#0B5D8F'}">ZONE A · Paneel &amp; SP-101</text>
+          ${p2OnA ? `<rect x="192" y="39" width="96" height="18" rx="4" fill="${p2Bad ? '#946200' : '#0B5D8F'}"/><text x="240" y="51" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">P2-REGIE HIER</text>` : ''}
+
+          <!-- Taakbalk Zone A -->
+          <rect x="24" y="68" width="262" height="24" rx="5" fill="#F8FAFC" stroke="#DCE2E9"/>
+          <text x="32" y="84" font-size="9.8" fill="#36404D">Taak: <tspan font-weight="700">${FT.esc(v.taskA.short)}</tspan></text>
+
+          <!-- Bedieningskast + SP-101 in Zone A -->
+          <rect x="26" y="102" width="44" height="58" rx="5" fill="#334155" stroke="#1E293B"/>
+          <rect x="31" y="109" width="34" height="20" rx="3" fill="#0EA5E9" opacity="0.88"/>
+          <circle cx="38" cy="144" r="3.8" fill="#22C55E"/><circle cx="54" cy="144" r="3.8" fill="${zoneAAlarm ? '#EF4444' : '#22C55E'}"/>
+          <text x="48" y="172" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5A6675">SP-101</text>
+
+          <!-- Medewerker(s) fysiek in Zone A -->
           <g class="${samHazard ? 'svg-btn' : ''}" ${samHazard ? 'data-action="spot-hazard" tabindex="0" role="button" aria-label="Onveilige PBM-situatie bij Sam inspecteren"' : ''}>
-            <rect class="svg-hit" x="92" y="118" width="204" height="106" rx="8" fill="${samHazard ? '#FDECEB' : 'transparent'}" stroke="${samHazard ? '#B42318' : 'transparent'}" stroke-width="1.8"/>
-            ${drawPerson(126, 152, '#0B5D8F', '#0B5D8F', samHasGlasses, samHazard)}
-            <text x="162" y="142" font-size="12" font-weight="700" fill="#36404D">Sam (Intern)</text>
-            <text x="162" y="160" font-size="10.5" fill="#5A6675">Instructie: ${samInstrOk ? 'Vrijgegeven ✓' : 'In voorbereiding'}</text>
-            <text x="162" y="178" font-size="10.5" font-weight="700" fill="${samHazard ? '#B42318' : (samOk ? '#157347' : '#5C6B7A')}">${samHazard ? '⛔ PBM-bril uit! (klik)' : (samOk ? '✓ PBM &amp; werk veilig' : 'Wacht op vrijgave')}</text>
+            <rect class="svg-hit" x="80" y="98" width="204" height="96" rx="8" fill="${samHazard ? '#FDECEB' : 'transparent'}" stroke="${samHazard ? '#B42318' : 'transparent'}" stroke-width="1.8"/>
+            ${samInA ? drawPerson(116, 126, '#0B5D8F', '#0B5D8F', samHasGlasses, samHazard, 'Sam') : ''}
+            ${daanInA ? drawPerson(samInA ? 168 : 116, 126, '#EAB308', '#D97706', true, true, 'Daan') : ''}
+            ${!samInA && !daanInA ? `<text x="180" y="144" text-anchor="middle" font-size="10" fill="#64748B">Nog niemand ingedeeld</text>` : `
+              <text x="150" y="122" font-size="10.8" font-weight="700" fill="#36404D">${samInA && daanInA ? 'Sam + Daan' : (samInA ? 'Sam (Intern)' : 'Daan (Extern)')}</text>
+              <text x="150" y="139" font-size="9.5" fill="#5A6675">${state.step >= 3 ? 'Instructie: vrijgegeven ✓' : 'Rol: intern paneel/log'}</text>
+              <text x="150" y="156" font-size="9.8" font-weight="700" fill="${samHazard ? '#B42318' : (alloc.zoneAIssue ? '#B42318' : (samOk ? '#157347' : '#0B5D8F'))}">${samHazard ? '⛔ PBM-bril uit! (klik)' : (alloc.zoneAIssue || (samOk ? '✓ PBM &amp; werk veilig' : (p2OnA ? '✓ P2-dekking actief' : 'Zelfstandig ingedeeld')))}</text>
+            `}
           </g>
 
-          <rect x="372" y="38" width="290" height="266" rx="10" fill="#FFFFFF" stroke="${daanHazard ? '#B42318' : '#E7C86E'}" stroke-width="2.2"/>
-          <rect x="372" y="38" width="290" height="30" rx="9" fill="#FEF7DC"/>
-          <text x="386" y="57" font-size="11.5" font-weight="700" fill="#946200">ZONE B · Afgezette Onderhoudssectie</text>
-          <rect x="368" y="72" width="8" height="224" fill="url(#tape5)" stroke="#B42318" stroke-width="0.8"/>
-          <rect x="386" y="76" width="262" height="30" rx="6" fill="#F8FAFC" stroke="#DCE2E9"/>
-          <text x="396" y="95" font-size="10.5" fill="#36404D">Taak: <tspan font-weight="700">${FT.esc(daanTask)}</tspan></text>
-          <rect x="590" y="122" width="58" height="58" rx="6" fill="${permitOk ? '#E6F6EE' : '#FDECEB'}" stroke="${permitOk ? '#157347' : '#B42318'}" stroke-width="1.8"/>
-          <text x="619" y="140" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">VRIJGAVE</text>
-          <text x="619" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="${permitOk ? '#157347' : '#B42318'}">${permitOk ? '✓ OK' : '⛔ OPEN'}</text>
-
-          <g class="${daanHazard ? 'svg-btn' : ''}" ${daanHazard ? 'data-action="spot-hazard" tabindex="0" role="button" aria-label="Onveilige situatie bij Daan inspecteren"' : ''}>
-            <rect class="svg-hit" x="${daanX - 30}" y="118" width="224" height="106" rx="8" fill="${daanHazard ? '#FDECEB' : 'transparent'}" stroke="${daanHazard ? '#B42318' : 'transparent'}" stroke-width="1.8"/>
-            ${drawPerson(daanX, 152, '#EAB308', '#D97706', true, daanHazard)}
-            <text x="${daanX + 34}" y="142" font-size="12" font-weight="700" fill="#36404D">Daan (Extern)</text>
-            <text x="${daanX + 34}" y="160" font-size="10.5" fill="#5A6675">Instructie: ${daanInstrOk ? 'Vrijgegeven ✓' : 'In voorbereiding'}</text>
-            <text x="${daanX + 34}" y="178" font-size="10.5" font-weight="700" fill="${daanHazard ? '#B42318' : (daanOk ? '#157347' : '#5C6B7A')}">${daanHazard ? (v.hazardVisual === 'zone' ? '⛔ Buiten lint! (klik)' : '⛔ Geen check! (klik)') : (daanOk ? '✓ Binnen regels' : 'Wacht op vrijgave')}</text>
-          </g>
-
-          ${state.hazardFixed ? `
-            <rect x="48" y="236" width="584" height="50" rx="9" fill="#E6F6EE" stroke="#157347" stroke-width="1.8"/>
-            <text x="340" y="257" text-anchor="middle" font-size="11" font-weight="700" fill="#157347">✓ Teamreactie (${FT.esc(v.hazardPerson)}):</text>
-            <text x="340" y="275" text-anchor="middle" font-size="11" fill="#36404D">${FT.esc(v.resolvedSpeech)}</text>
+          <!-- Zone A dekkings- of herverdeelknop in Stap 1 -->
+          ${isStep1 ? `
+            <g class="svg-btn" data-set-p2zone="A" tabindex="0" role="button" aria-label="Zet P2-begeleiding in bij Zone A">
+              <rect class="svg-hit" x="24" y="202" width="262" height="28" rx="6" fill="${p2OnA ? '#0B5D8F' : (alloc.zoneAIssue ? '#FDECEB' : '#F1F5F9')}" stroke="${p2OnA ? '#0B5D8F' : (alloc.zoneAIssue ? '#B42318' : '#94A3B8')}" stroke-width="1.6"/>
+              <text x="155" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="${p2OnA ? '#FFFFFF' : (alloc.zoneAIssue ? '#B42318' : '#36404D')}">${p2OnA ? '✓ P2-begeleiding staat bij Zone A' : (alloc.zoneAIssue ? '⛔ ' + FT.esc(alloc.zoneAIssue) + ' — Klik: P2 hier' : '+ P2-begeleiding naar Zone A zetten')}</text>
+            </g>
           ` : `
-            <rect x="32" y="254" width="264" height="36" rx="6" fill="#F4F5F7"/>
-            <text x="44" y="276" font-size="10" fill="#36404D">Intern · bevoegd voor bewaking &amp; logboek</text>
-            <rect x="386" y="254" width="262" height="36" rx="6" fill="#F4F5F7"/>
-            <text x="398" y="276" font-size="10" fill="#36404D">Extern · werkt binnen afzetlint &amp; vrijgave</text>
+            <rect x="24" y="202" width="262" height="28" rx="6" fill="${p2OnA ? '#E6F3FA' : '#F8FAFC'}" stroke="${p2OnA ? '#0B5D8F' : '#DCE2E9'}"/>
+            <text x="155" y="220" text-anchor="middle" font-size="9.3" font-weight="700" fill="${p2OnA ? '#0B5D8F' : '#5A6675'}">${p2OnA ? '✓ P2-begeleiding actief bij Zone A' : 'Intern · bewaking &amp; logboek'}</text>
+          `}
+
+          <!-- ==================== ZONE B (rechts) ==================== -->
+          <rect x="384" y="34" width="282" height="206" rx="10" fill="#FFFFFF" stroke="${zoneBAlarm ? '#B42318' : (p2OnB && !p2Bad ? '#157347' : '#E7C86E')}" stroke-width="${zoneBAlarm || p2OnB ? 2.6 : 2}"/>
+          <rect x="384" y="34" width="282" height="28" rx="9" fill="${zoneBAlarm ? '#FDECEB' : '#FEF7DC'}"/>
+          <text x="396" y="52" font-size="10.8" font-weight="700" fill="${zoneBAlarm ? '#B42318' : '#946200'}">ZONE B · Sectie ${FT.esc(v.unitCodeB)}</text>
+          ${p2OnB ? `<rect x="562" y="39" width="96" height="18" rx="4" fill="${p2Bad ? '#946200' : '#0B5D8F'}"/><text x="610" y="51" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">P2-REGIE HIER</text>` : ''}
+
+          <!-- Rood-wit afzetlint aan rand Zone B -->
+          <rect x="378" y="66" width="8" height="170" fill="url(#tape5)" stroke="#B42318" stroke-width="0.8"/>
+
+          <!-- Taakbalk Zone B -->
+          <rect x="394" y="68" width="262" height="24" rx="5" fill="#F8FAFC" stroke="#DCE2E9"/>
+          <text x="402" y="84" font-size="9.8" fill="#36404D">Taak: <tspan font-weight="700">${FT.esc(v.taskB.short)}</tspan></text>
+
+          <!-- Vrijgavebord rechts in Zone B -->
+          <rect x="602" y="102" width="52" height="54" rx="5" fill="${permitOk ? '#E6F6EE' : '#FDECEB'}" stroke="${permitOk ? '#157347' : '#B42318'}" stroke-width="1.6"/>
+          <text x="628" y="118" text-anchor="middle" font-size="7.8" font-weight="700" fill="#36404D">VRIJGAVE</text>
+          <text x="628" y="138" text-anchor="middle" font-size="10.2" font-weight="700" fill="${permitOk ? '#157347' : '#B42318'}">${permitOk ? '✓ OK' : '⛔ OPEN'}</text>
+
+          <!-- Medewerker(s) fysiek in Zone B -->
+          <g class="${daanHazard ? 'svg-btn' : ''}" ${daanHazard ? 'data-action="spot-hazard" tabindex="0" role="button" aria-label="Onveilige situatie bij Daan inspecteren"' : ''}>
+            <rect class="svg-hit" x="392" y="98" width="204" height="96" rx="8" fill="${daanHazard ? '#FDECEB' : 'transparent'}" stroke="${daanHazard ? '#B42318' : 'transparent'}" stroke-width="1.8"/>
+            ${daanInB ? drawPerson(daanInZoneX - 38, 126, '#EAB308', '#D97706', true, daanHazard, 'Daan') : ''}
+            ${samInB ? drawPerson(daanInB ? 482 : 426, 126, '#0B5D8F', '#0B5D8F', true, true, 'Sam') : ''}
+            ${!daanInB && !samInB ? `<text x="494" y="144" text-anchor="middle" font-size="10" fill="#64748B">Nog niemand ingedeeld</text>` : `
+              <text x="462" y="122" font-size="10.8" font-weight="700" fill="#36404D">${daanInB && samInB ? 'Daan + Sam' : (daanInB ? 'Daan (Extern)' : 'Sam (Intern)')}</text>
+              <text x="462" y="139" font-size="9.5" fill="#5A6675">${state.step >= 3 ? 'Instructie: vrijgegeven ✓' : 'Rol: afgezette sectie'}</text>
+              <text x="462" y="156" font-size="9.8" font-weight="700" fill="${daanHazard ? '#B42318' : (alloc.zoneBIssue ? '#B42318' : (daanOk ? '#157347' : '#0B5D8F'))}">${daanHazard ? (v.hazardVisual === 'zone' ? '⛔ Buiten lint! (klik)' : '⛔ Geen check! (klik)') : (alloc.zoneBIssue || (daanOk ? '✓ Binnen regels' : (p2OnB ? '✓ P2-dekking actief' : 'Zelfstandig ingedeeld')))}</text>
+            `}
+          </g>
+
+          <!-- Zone B dekkings- of herverdeelknop in Stap 1 -->
+          ${isStep1 ? `
+            <g class="svg-btn" data-set-p2zone="B" tabindex="0" role="button" aria-label="Zet P2-begeleiding in bij Zone B">
+              <rect class="svg-hit" x="394" y="202" width="262" height="28" rx="6" fill="${p2OnB ? '#0B5D8F' : (alloc.zoneBIssue ? '#FDECEB' : '#F1F5F9')}" stroke="${p2OnB ? '#0B5D8F' : (alloc.zoneBIssue ? '#B42318' : '#94A3B8')}" stroke-width="1.6"/>
+              <text x="525" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="${p2OnB ? '#FFFFFF' : (alloc.zoneBIssue ? '#B42318' : '#36404D')}">${p2OnB ? '✓ P2-begeleiding staat bij Zone B' : (alloc.zoneBIssue ? '⛔ ' + FT.esc(alloc.zoneBIssue) + ' — Klik: P2 hier' : '+ P2-begeleiding naar Zone B zetten')}</text>
+            </g>
+          ` : `
+            <rect x="394" y="202" width="262" height="28" rx="6" fill="${p2OnB ? '#E6F3FA' : '#F8FAFC'}" stroke="${p2OnB ? '#0B5D8F' : '#DCE2E9'}"/>
+            <text x="525" y="220" text-anchor="middle" font-size="9.3" font-weight="700" fill="${p2OnB ? '#0B5D8F' : '#5A6675'}">${p2OnB ? '✓ P2-begeleiding actief bij Zone B' : 'Extern · binnen lint &amp; vrijgave'}</text>
+          `}
+
+          <!-- ==================== MIDDEN-KOPPELING: P2-Begeleidingslijn ==================== -->
+          ${p2OnA ? `<path d="M340 248 Q340 164 298 164" stroke="${p2Bad ? '#B42318' : '#0B5D8F'}" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/>` : ''}
+          ${p2OnB ? `<path d="M340 248 Q340 164 382 164" stroke="${p2Bad ? '#B42318' : '#0B5D8F'}" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/>` : ''}
+
+          <!-- ==================== ONDERBALK: P2-Regiepost / Wachtpost / Teamreactie ==================== -->
+          ${state.hazardFixed ? `
+            <rect x="14" y="250" width="652" height="76" rx="9" fill="#E6F6EE" stroke="#157347" stroke-width="2"/>
+            <text x="340" y="277" text-anchor="middle" font-size="11.2" font-weight="700" fill="#157347">✓ Teamreactie (${FT.esc(v.hazardPerson)}) — Regie &amp; veiligheid geborgd:</text>
+            <text x="340" y="301" text-anchor="middle" font-size="11.5" fill="#36404D">${FT.esc(v.resolvedSpeech)}</text>
+          ` : `
+            <rect x="14" y="250" width="652" height="76" rx="9" fill="${alloc.issues.length > 0 && isStep1 ? '#FDECEB' : '#FFFFFF'}" stroke="${alloc.issues.length > 0 && isStep1 ? '#B42318' : '#CBD5E1'}" stroke-width="1.8"/>
+            <circle cx="44" cy="288" r="18" fill="#D84000"/>
+            <text x="44" y="293" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">P2</text>
+            ${alloc.issues.length > 0 && isStep1 ? `
+              <text x="74" y="274" font-size="10.6" font-weight="700" fill="#B42318">⛔ INZET ONVEILIG — HERVERDELEN VEREIST</text>
+              <text x="74" y="294" font-size="9.9" fill="#36404D">${FT.esc(alloc.issues[0].text)}</text>
+              <text x="74" y="312" font-size="9.2" fill="#5A6675">Klik op de rode zone-balk hierboven of pas de toewijzing rechts aan om veilig te herverdelen.</text>
+            ` : `
+              <text x="74" y="274" font-size="10.4" font-weight="700" fill="#36404D">P2-Regiepost (Jij · 25345) · Beschikbare begeleiding: 1 kritische zone tegelijk</text>
+              <text x="74" y="293" font-size="9.7" fill="#5A6675">${state.p2Zone ? `P2-begeleiding staat op Zone ${state.p2Zone}.` : 'Kies Zone A of B voor jouw P2-begeleiding.'} ${samWaiting || daanWaiting ? `Op wachtpost: ${[samWaiting ? 'Sam (intern)' : '', daanWaiting ? 'Daan (extern)' : ''].filter(Boolean).join(' · ')}.` : 'Beide teamleden ingedeeld.'}</text>
+              <text x="74" y="312" font-size="9.2" fill="#0B5D8F" font-weight="700">${isStep1 && alloc.ok ? '✓ Alle taken bevoegd én kritische taak begeleid — leg verdeling vast.' : 'Intern = procespaneel/logboek · Extern = afgezette sectie binnen vrijgave'}</text>
+            `}
           `}
         </svg>`;
       }
@@ -1351,9 +1490,10 @@ body.is-embed .college-logo {
         const t0 = state.tasks[0];
         const t1 = state.tasks[1];
         if (state.step === 1) {
+          const alloc = evaluateAllocation();
           return `
-            <h2 class="card-title">1. Werkverdeling op planbord <span class="badge badge-info">B1-K2-W2 (P2)</span></h2>
-            <p class="card-sub">Wijs elke werkkaarttaak toe aan de best passende medewerker op basis van rol en bevoegdheid.</p>
+            <h2 class="card-title">1. Werkverdeling &amp; P2-begeleiding <span class="badge badge-info">B1-K2-W2 (P2)</span></h2>
+            <p class="card-sub">Wijs elke taak toe aan de bevoegde medewerker én plaats jouw <strong>P2-begeleiding</strong> bij de zone die toezicht vraagt.</p>
             <div class="form-field">
               <label for="g5-a1">Taak 1: ${FT.esc(t0.label)}</label>
               <select id="g5-a1">
@@ -1370,8 +1510,16 @@ body.is-embed .college-logo {
                 <option value="Daan" ${state.assign2 === 'Daan' ? 'selected' : ''}>Daan (Extern onderhoudsmonteur)</option>
               </select>
             </div>
+            <div class="form-field">
+              <label>Waar zet jij jouw eigen P2-begeleiding in? (1 zone tegelijk)</label>
+              <div class="control-row" style="margin:4px 0 0;">
+                <button type="button" class="btn btn-sm ${state.p2Zone === 'A' ? 'btn-tech-info' : 'btn-secondary'}" data-set-p2zone="A">${state.p2Zone === 'A' ? '✓ ' : ''}P2 bij Zone A (Paneel/SP-101)</button>
+                <button type="button" class="btn btn-sm ${state.p2Zone === 'B' ? 'btn-tech-info' : 'btn-secondary'}" data-set-p2zone="B">${state.p2Zone === 'B' ? '✓ ' : ''}P2 bij Zone B (${FT.esc(v.unitB)})</button>
+              </div>
+            </div>
             <div class="control-row">
-              <button type="button" class="btn btn-primary" data-action="confirm-assign">Werkverdeling vastleggen</button>
+              ${alloc.issues.length > 0 ? `<button type="button" class="btn btn-sm btn-secondary" data-action="swap-team">⇄ Sam &amp; Daan omwisselen</button>` : ''}
+              <button type="button" class="btn btn-primary" data-action="confirm-assign">Werkverdeling &amp; begeleiding vastleggen</button>
             </div>`;
         }
 
@@ -1380,7 +1528,7 @@ body.is-embed .college-logo {
             <h2 class="card-title">2. Instrueren &amp; begripcheck <span class="badge badge-info">P2-K1-W1</span></h2>
             <p class="card-sub">Benoem doel en veiligheidsregel én kies per medewerker een geschikte controlevraag vóór vrijgave.</p>
             <div class="workcard-item" style="margin-bottom:8px;">
-              <strong>Sam (Intern):</strong> ${FT.esc(v.task1.short)}
+              <strong>Sam (Intern · Zone A):</strong> ${FT.esc(v.taskA.short)}
               <div class="control-row" style="margin:5px 0;">
                 <button type="button" class="btn btn-sm ${state.instrSam.goal ? 'btn-tech-ok' : 'btn-secondary'}" data-instr="sam-goal">${state.instrSam.goal ? '✓' : '+'} Doel &amp; prioriteit</button>
                 <button type="button" class="btn btn-sm ${state.instrSam.safety ? 'btn-tech-ok' : 'btn-secondary'}" data-instr="sam-safety">${state.instrSam.safety ? '✓' : '+'} Veiligheidsregel</button>
@@ -1391,7 +1539,7 @@ body.is-embed .college-logo {
               ${state.instrEvaluated && state.instrSam.checkType && state.instrSam.checkType !== 'OPEN' ? '<div style="font-size:0.79rem;color:#946200;"><em>Reactie Sam: "Ja hoor, komt goed." — geen aantoonbaar begrip van de regel.</em></div>' : ''}
             </div>
             <div class="workcard-item" style="margin-bottom:8px;">
-              <strong>Daan (Extern):</strong> ${FT.esc(v.task2.short)}
+              <strong>Daan (Extern · Zone B):</strong> ${FT.esc(v.taskB.short)}
               <div class="control-row" style="margin:5px 0;">
                 <button type="button" class="btn btn-sm ${state.instrDaan.goal ? 'btn-tech-ok' : 'btn-secondary'}" data-instr="daan-goal">${state.instrDaan.goal ? '✓' : '+'} Doel &amp; zone</button>
                 <button type="button" class="btn btn-sm ${state.instrDaan.safety ? 'btn-tech-ok' : 'btn-secondary'}" data-instr="daan-safety">${state.instrDaan.safety ? '✓' : '+'} Bedrijfs- &amp; vrijgaveregel</button>
@@ -1410,7 +1558,7 @@ body.is-embed .college-logo {
           return `
             <h2 class="card-title">3. Toezicht &amp; begeleiden op werkvloer <span class="badge badge-info">P2-K1-W2</span></h2>
             ${!state.hazardSpotted ? `
-              <p class="card-sub">Er ontstaat een zichtbare veiligheidsafwijking op de werkvloer. Klik op de gemarkeerde medewerker op de vloer-SVG (of hieronder).</p>
+              <p class="card-sub">Er ontstaat een zichtbare veiligheidsafwijking op het installatieoverzicht. Klik op de gemarkeerde medewerker op de vloer-SVG (of hieronder).</p>
               <div class="control-row"><button type="button" class="btn btn-tech-danger" data-action="spot-hazard">⛔ Situatie bij ${FT.esc(v.hazardPerson)} inspecteren</button></div>
             ` : `
               <div class="workcard-item" style="margin-bottom:8px;"><strong>Waarneming:</strong> ${FT.esc(v.hazardTitle)}</div>
@@ -1430,8 +1578,9 @@ body.is-embed .college-logo {
         const score = Math.max(0, 100 - state.errors * 8 - state.criticalErrors * 15);
         return `
           <h2 class="card-title">✓ P2-regie &amp; begeleiding geslaagd</h2>
-          <p>Je hebt het team rond FT-100 geïnstrueerd met een aantoonbare open begripcheck, direct en constructief gecorrigeerd op veiligheid en de werkzaamheden binnen de planning afgerond.</p>
-          <div class="workcard-grid" style="margin:12px 0;">
+          <p>Je hebt de inzet op FT-100 veilig verdeeld met P2-begeleiding in <strong>Zone ${FT.esc(v.bestP2Zone)}</strong>, het team geïnstrueerd met een aantoonbare open begripcheck en constructief gecorrigeerd op veiligheid.</p>
+          <div class="workcard-grid" style="grid-template-columns:repeat(2,1fr);margin:12px 0;">
+            <div class="workcard-item"><strong>Begeleidingsdekking</strong><br>Zone ${FT.esc(v.bestP2Zone)} ✓</div>
             <div class="workcard-item"><strong>Resultaatscore</strong><br>${score}%</div>
             <div class="workcard-item"><strong>Gewone fouten</strong><br>${state.errors}</div>
             <div class="workcard-item"><strong>Veiligheidsblokkades</strong><br>${state.criticalErrors} (hersteld: ${state.criticalRecovered})</div>
@@ -1446,7 +1595,7 @@ body.is-embed .college-logo {
         root.innerHTML = `
           <div class="status-strip">
             <div class="step-pills">
-              <span class="step-pill ${state.step === 1 ? 'active' : 'done'}">${state.step > 1 ? '✓' : '1'} Werkverdeling</span>
+              <span class="step-pill ${state.step === 1 ? 'active' : 'done'}">${state.step > 1 ? '✓' : '1'} Verdeling &amp; P2-dekking</span>
               <span class="step-pill ${state.step === 2 ? 'active' : (state.step > 2 ? 'done' : '')}">${state.step > 2 ? '✓' : '2'} Instrueren &amp; check</span>
               <span class="step-pill ${state.step === 3 ? 'active' : (state.step > 3 ? 'done' : '')}">${state.step > 3 ? '✓' : '3'} Begeleiden</span>
             </div>
@@ -1461,7 +1610,7 @@ body.is-embed .college-logo {
           <div class="workbench-grid">
             <div class="card">
               <div class="workcard-box">
-                <strong>Werkkaart ${FT.esc(v.workcard)} · Fictieve P2-werkvloercasus</strong> · Alleen Allround operationeel technicus (25345) instrueert met aantoonbare begripcheck en begeleidt medewerkers.
+                <strong>Werkkaart ${FT.esc(v.workcard)} · Fictieve P2-werkvloercasus</strong> · Verdeel bevoegd over het installatieoverzicht en zorg dat risicovolle taken beschikbare P2-begeleiding hebben.
               </div>
               <div class="svg-stage">${renderFloorSvg()}</div>
             </div>
@@ -1476,6 +1625,13 @@ body.is-embed .college-logo {
         if (a1) a1.addEventListener('change', () => { state.assign1 = a1.value; render(); });
         const a2 = root.querySelector('#g5-a2');
         if (a2) a2.addEventListener('change', () => { state.assign2 = a2.value; render(); });
+        root.querySelectorAll('[data-set-p2zone]').forEach((el) => {
+          el.addEventListener('click', () => {
+            if (state.step !== 1) return;
+            state.p2Zone = el.getAttribute('data-set-p2zone');
+            FT.beep('info'); render();
+          });
+        });
         root.querySelectorAll('[data-instr]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const [who, key] = btn.getAttribute('data-instr').split('-');
@@ -1502,13 +1658,29 @@ body.is-embed .college-logo {
       function handleAction(act) {
         const v = state.variant;
         if (act === 'restart') { startNew(); return; }
+        if (act === 'swap-team') {
+          const tmp = state.assign1;
+          state.assign1 = state.assign2;
+          state.assign2 = tmp;
+          FT.beep('info');
+          state.feedback = { type: 'info', title: 'Teamleden omgewisseld', text: 'Controleer op het installatieoverzicht of beide zones nu bevoegd én gedekt zijn.' };
+          render(); return;
+        }
         if (act === 'confirm-assign') {
-          if (state.assign1 === state.tasks[0].bestPerson && state.assign2 === state.tasks[1].bestPerson) {
+          state.assignEvaluated = true;
+          const alloc = evaluateAllocation();
+          if (alloc.ok) {
             state.step = 2; FT.beep('ok');
-            state.feedback = { type: 'ok', title: 'Werkverdeling klopt', text: 'Stel nu voor Sam en Daan een volledige instructie met geschikte controlevraag op.' };
+            state.feedback = { type: 'ok', title: 'Werkverdeling & begeleidingsdekking veilig', text: 'Alle taken zijn bevoegd verdeeld en de risicotaak heeft P2-begeleiding. Stel nu de instructie met open begripcheck op.' };
           } else {
             state.errors += 1; FT.beep('alarm');
-            state.feedback = { type: 'warn', title: 'Taakverdeling past niet bij rol en bevoegdheid', text: 'Vergelijk beide taken opnieuw met de bevoegdheid van Sam (intern) en Daan (extern) op de vloer.' };
+            const first = alloc.issues[0];
+            state.feedback = {
+              type: 'warn',
+              title: 'Inzet laat taak ongedekt of onbevoegd — herverdeel',
+              text: first ? first.text : 'Wijs beide taken bevoegd toe en kies waar jouw P2-begeleiding staat.',
+              hint: 'Bekijk de rood gemarkeerde zone op het installatieoverzicht en herverdeel teamleden of P2-begeleiding.'
+            };
           }
           render(); return;
         }
@@ -1525,7 +1697,7 @@ body.is-embed .college-logo {
           }
           if (state.blockade) { state.blockade = false; state.criticalRecovered += 1; }
           state.step = 3; FT.beep('ok');
-          state.feedback = { type: 'warn', title: 'Team gestart — visuele afwijking op de werkvloer!', text: `Kijk op de plattegrond bij ${v.hazardPerson} en klik om in te grijpen.` };
+          state.feedback = { type: 'warn', title: 'Team gestart — visuele afwijking op de werkvloer!', text: `Kijk op het installatieoverzicht bij ${v.hazardPerson} en klik om in te grijpen.` };
           render(); return;
         }
         if (act === 'spot-hazard') { state.hazardSpotted = true; FT.beep('alarm'); state.feedback = { type: 'warn', title: `Afwijking bij ${v.hazardPerson}`, text: v.hazardTitle }; render(); return; }
@@ -1542,7 +1714,7 @@ body.is-embed .college-logo {
             if (state.blockade) { state.blockade = false; state.criticalRecovered += 1; }
             state.hazardFixed = true; state.step = 4; FT.beep('ok');
             const score = Math.max(0, 100 - state.errors * 8 - state.criticalErrors * 15);
-            state.feedback = { type: 'ok', title: 'Oefening 5 voltooid', text: `P2-regie en begeleiding op FT-100 veilig afgerond (${score}%).` };
+            state.feedback = { type: 'ok', title: 'Oefening 5 voltooid', text: `P2-regie, veilige dekking (Zone ${v.bestP2Zone}) en begeleiding op FT-100 afgerond (${score}%).` };
             FT.saveProgress('game5', { done: true, score });
             if (opts && opts.onComplete) opts.onComplete({ score });
           } else {
